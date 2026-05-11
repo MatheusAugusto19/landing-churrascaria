@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasa & Fogo — Churrascaria</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --brand: #C0392B;
+            --brand-dark: #922B21;
+            --brand-light: #FADBD8;
+            --text: #111111;
+            --text-muted: #333333;
+            --text-light: #555555;
+            --bg: #FAFAF8;
+            --white: #ffffff;
+            --border: #d0ccc4;
+            --section-bg: #F0EDE6;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2.5rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand);
+        }
+
+        .nav-cta {
+            background: var(--brand);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 0.6rem 1.4rem;
+            border-radius: 6px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .nav-cta:hover {
+            background: var(--brand-dark);
+        }
+
+        /* HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 85vh;
+            align-items: center;
+        }
+
+        .hero-content {
+            padding: 5rem 3rem 5rem 4rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--brand-light);
+            color: var(--brand-dark);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            color: var(--text);
+        }
+
+        .hero h1 em {
+            color: var(--brand);
+            font-style: normal;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 420px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--brand);
+            color: var(--brand);
+        }
+
+        .hero-visual {
+            background: var(--section-bg);
+            height: 100%;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 3rem;
+        }
+
+        .hero-img-placeholder {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #e8d5c4 0%, #d4a88a 50%, #b8765a 100%);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .flame-icon {
+            font-size: 4rem;
+        }
+
+        .img-label {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #3d1c06;
+            font-weight: 700;
+        }
+
+        .img-sublabel {
+            font-size: 0.85rem;
+            color: #5a2d0c;
+            font-weight: 500;
+        }
+
+        .stats-bar {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border-radius: 12px;
+            padding: 1rem 2rem;
+            display: flex;
+            gap: 2.5rem;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+            border: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--brand);
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* SOBRE */
+        .sobre {
+            background: var(--white);
+            padding: 5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .sobre-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .sobre-text p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .sobre-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--brand);
+            border-radius: 50%;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 500;
+        }
+
+        .sobre-visual {
+            background: var(--section-bg);
+            border-radius: 16px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .sobre-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .sobre-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sobre-card-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .sobre-card-desc {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 0.2rem;
+            font-weight: 500;
+        }
+
+        /* CARDÁPIO */
+        .cardapio {
+            padding: 5rem 4rem;
+            background: var(--section-bg);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            color: var(--brand);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--text);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        .cardapio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .prato-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+
+        .prato-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .prato-img {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .prato-img.picanha {
+            background: linear-gradient(135deg, #f5e6d3, #e8c9a8);
+        }
+
+        .prato-img.costelao {
+            background: linear-gradient(135deg, #fde8d8, #f0c4a0);
+        }
+
+        .prato-img.frango {
+            background: linear-gradient(135deg, #fff3cd, #fde68a);
+        }
+
+        .prato-img.linguica {
+            background: linear-gradient(135deg, #fde2d8, #f5b89a);
+        }
+
+        .prato-img.cordeiro {
+            background: linear-gradient(135deg, #e8f4d9, #c8e6a0);
+        }
+
+        .prato-img.combo {
+            background: linear-gradient(135deg, #f0e8ff, #d8c8f0);
+        }
+
+        .price-badge {
+            position: absolute;
+            top: 0.8rem;
+            right: 0.8rem;
+            background: var(--brand);
+            color: white;
+            padding: 0.3rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .prato-info {
+            padding: 1.2rem;
+        }
+
+        .prato-nome {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+        }
+
+        .prato-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* DEPOIMENTOS */
+        .depoimentos {
+            padding: 5rem 4rem;
+            background: var(--white);
+        }
+
+        .dep-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .dep-card {
+            background: var(--section-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .dep-stars {
+            color: #c0820a;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .dep-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .dep-autor {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+        }
+
+        .dep-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--brand);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .dep-nome {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .dep-local {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* RESERVA */
+        .reserva {
+            background: var(--brand);
+            padding: 5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .reserva-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .reserva-text p {
+            color: rgba(255, 255, 255, 0.92);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        .reserva-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .info-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .reserva-form {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+        }
+
+        .reserva-form h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--bg);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--brand);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-reservar {
+            width: 100%;
+            background: var(--brand);
+            color: white;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-reservar:hover {
+            background: var(--brand-dark);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #111111;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 2rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+
+            .hero,
+            .sobre,
+            .reserva {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                min-height: 50vh;
+            }
+
+            .cardapio-grid,
+            .dep-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content,
+            .sobre,
+            .cardapio,
+            .depoimentos,
+            .reserva {
+                padding: 3rem 1.5rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .stats-bar {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Brasa <span>&</span> Fogo</div>
+        <ul class="nav-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#cardapio">Cardápio</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#reserva">Contato</a></li>
+        </ul>
+        <button class="nav-cta"
+            onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Reservar mesa</button>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-badge">🔥 Churrascaria desde 1998</div>
+            <h1>O sabor autêntico da <em>brasa brasileira</em></h1>
+            <p>Carnes selecionadas, tempero na medida certa e um ambiente aconchegante para reunir quem você ama. Venha
+                viver a experiência Brasa & Fogo.</p>
+            <div class="hero-actions">
+                <button class="btn-primary"
+                    onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Ver
+                    cardápio</button>
+                <button class="btn-outline"
+                    onclick="document.getElementById('reserva').scrollIntoView({behavior:'smooth'})">Fazer
+                    reserva</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img-placeholder">
+                <div class="flame-icon">🥩</div>
+                <div class="img-label">Picanha na Brasa</div>
+                <div class="img-sublabel">Corte especial do dia</div>
+            </div>
+            <div class="stats-bar">
+                <div class="stat">
+                    <div class="stat-num">25+</div>
+                    <div class="stat-label">Anos de história</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">4.9</div>
+                    <div class="stat-label">Avaliação média</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">12k</div>
+                    <div class="stat-label">Clientes felizes</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="sobre" id="sobre">
+        <div class="sobre-text">
+            <h2>Tradição e qualidade em cada corte</h2>
+            <p>Fundada em 1998 pela família Meireles, a Brasa & Fogo nasceu da paixão pelo bom churrasco e pela
+                hospitalidade brasileira.</p>
+            <p>Cada peça é selecionada diretamente de fazendas parceiras no Mato Grosso do Sul, garantindo frescor e
+                maciez incomparáveis.</p>
+            <div class="sobre-features">
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    <div class="feature-text">Carnes maturadas por 21 dias para máxima maciez</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    <div class="feature-text">Carvão de madeira nobre, sem produtos químicos</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-dot"></div>
+                    <div class="feature-text">Buffet de acompanhamentos renovado a cada 30 minutos</div>
+                </div>
+            </div>
+        </div>
+        <div class="sobre-visual">
+            <div class="sobre-card">
+                <div class="sobre-card-icon">🔥</div>
+                <div class="sobre-card-title">Brasa viva</div>
+                <div class="sobre-card-desc">Carvão premium</div>
+            </div>
+            <div class="sobre-card">
+                <div class="sobre-card-icon">🥩</div>
+                <div class="sobre-card-title">Selecionado</div>
+                <div class="sobre-card-desc">Direto da fazenda</div>
+            </div>
+            <div class="sobre-card">
+                <div class="sobre-card-icon">👨‍🍳</div>
+                <div class="sobre-card-title">Churrasqueiro</div>
+                <div class="sobre-card-desc">25 anos de ofício</div>
+            </div>
+            <div class="sobre-card">
+                <div class="sobre-card-icon">🌿</div>
+                <div class="sobre-card-title">Tempero</div>
+                <div class="sobre-card-desc">Receita da família</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cardapio" id="cardapio">
+        <div class="section-header">
+            <div class="section-tag">Nosso cardápio</div>
+            <h2>Cortes que fazem história</h2>
+            <p>Escolha o seu favorito ou experimente o combo completo</p>
+        </div>
+        <div class="cardapio-grid">
+            <div class="prato-card">
+                <div class="prato-img picanha">🥩<div class="price-badge">R$ 89</div>
+                </div>
+                <div class="prato-info">
+                    <div class="prato-nome">Picanha na Brasa</div>
+                    <div class="prato-desc">400g de picanha maturada com sal grosso, servida na tábua com vinagrete
+                    </div>
+                </div>
+            </div>
+            <div class="prato-card">
+                <div class="prato-img costelao">🍖<div class="price-badge">R$ 74</div>
+                </div>
+                <div class="prato-info">
+                    <div class="prato-nome">Costela à Moda</div>
+                    <div class="prato-desc">Costela bovina assada lentamente por 6h, desfiada e suculenta</div>
+                </div>
+            </div>
+            <div class="prato-card">
+                <div class="prato-img frango">🍗<div class="price-badge">R$ 49</div>
+                </div>
+                <div class="prato-info">
+                    <div class="prato-nome">Frango Caipira</div>
+                    <div class="prato-desc">Coxa e sobrecoxa temperadas em ervas finas, grelhadas na brasa</div>
+                </div>
+            </div>
+            <div class="prato-card">
+                <div class="prato-img linguica">🌭<div class="price-badge">R$ 38</div>
+                </div>
+                <div class="prato-info">
+                    <div class="prato-nome">Linguiça Artesanal</div>
+                    <div class="prato-desc">Linguiça calabresa artesanal defumada, acompanha pão de alho</div>
+                </div>
+            </div>
+            <div class="prato-card">
+                <div class="prato-img cordeiro">🐑<div class="price-badge">R$ 95</div>
+                </div>
+                <div class="prato-info">
+                    <div class="prato-nome">Carré de Cordeiro</div>
+                    <div class="prato-desc">Cordeiro importado grelhado com alecrim e azeite extravirgem</div>
+                </div>
+            </div>
+            <div class="prato-card">
+                <div class="prato-img combo">🎉<div class="price-badge">R$ 159</div>
+                </div>
+                <div class="prato-info">
+                    <div class="prato-nome">Combo Família</div>
+                    <div class="prato-desc">Picanha + costela + linguiça + 4 acompanhamentos. Serve até 3 pessoas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="depoimentos">
+        <div class="section-header">
+            <div class="section-tag">Depoimentos</div>
+            <h2>O que nossos clientes dizem</h2>
+        </div>
+        <div class="dep-grid">
+            <div class="dep-card">
+                <div class="dep-stars">★★★★★</div>
+                <div class="dep-text">"A picanha é simplesmente perfeita. Já fui em muitas churrascarias mas a Brasa &
+                    Fogo tem um nível diferente. Voltarei com certeza!"</div>
+                <div class="dep-autor">
+                    <div class="dep-avatar">CA</div>
+                    <div>
+                        <div class="dep-nome">Carlos Almeida</div>
+                        <div class="dep-local">São Paulo, SP</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dep-card">
+                <div class="dep-stars">★★★★★</div>
+                <div class="dep-text">"Fizemos o aniversário do meu pai aqui e foi incrível. Atendimento impecável,
+                    ambiente lindo e a costela então... derrete na boca!"</div>
+                <div class="dep-autor">
+                    <div class="dep-avatar">MF</div>
+                    <div>
+                        <div class="dep-nome">Mariana Fontes</div>
+                        <div class="dep-local">Campinas, SP</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dep-card">
+                <div class="dep-stars">★★★★★</div>
+                <div class="dep-text">"Melhor churrascaria da região sem dúvidas. O combo família vale muito a pena,
+                    saímos super satisfeitos. Recomendo demais!"</div>
+                <div class="dep-autor">
+                    <div class="dep-avatar">RS</div>
+                    <div>
+                        <div class="dep-nome">Rafael Silva</div>
+                        <div class="dep-local">Santos, SP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reserva" id="reserva">
+        <div class="reserva-text">
+            <h2>Reserve sua mesa agora</h2>
+            <p>Garanta seu lugar e venha viver a experiência completa da Brasa & Fogo. Aceitamos grupos e eventos
+                especiais.</p>
+            <div class="reserva-info">
+                <div class="info-item">
+                    <div class="info-icon">📍</div>Rua das Acácias, 482 — Moema, São Paulo
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🕐</div>Ter–Dom: 12h às 15h e 18h às 23h
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">📞</div>(11) 94872-3310
+                </div>
+            </div>
+        </div>
+        <div class="reserva-form">
+            <h3>Faça sua reserva</h3>
+            <div class="form-group"><label>Nome completo</label><input type="text" placeholder="Seu nome"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Data</label><input type="date"></div>
+                <div class="form-group"><label>Horário</label><select>
+                        <option>12:00</option>
+                        <option>13:00</option>
+                        <option>18:00</option>
+                        <option>19:00</option>
+                        <option>20:00</option>
+                    </select></div>
+            </div>
+            <div class="form-group"><label>Nº de pessoas</label><select>
+                    <option>1–2 pessoas</option>
+                    <option>3–4 pessoas</option>
+                    <option>5–6 pessoas</option>
+                    <option>7+ pessoas</option>
+                </select></div>
+            <button class="btn-reservar">Confirmar reserva</button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Brasa & Fogo</div>
+        <div>© 2025 Brasa & Fogo Churrascaria. Todos os direitos reservados.</div>
+        <div class="footer-links"><a href="#">Instagram</a><a href="#">WhatsApp</a><a href="#">Cardápio</a></div>
+    </footer>
+
+</body>
+
+</html>
